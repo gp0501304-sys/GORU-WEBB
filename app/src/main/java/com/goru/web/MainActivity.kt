@@ -28,7 +28,7 @@ class MainActivity : Activity() {
   bar.addView(TextView(this).apply { text="GORU WEB"; setTextColor(Color.WHITE); textSize=18f; setTypeface(null,1) }, LinearLayout.LayoutParams(0,-2,1f))
   bar.addView(btn("＋"){ addTab() }); bar.addView(btn("▦"){ showTabs() }); bar.addView(btn("⋮"){ showMenu() })
   root.addView(bar)
-  address=EditText(this).apply { singleLine=true; textSize=14f; setTextColor(Color.WHITE); setHintTextColor(0xff9ba3b4.toInt()); hint="Search or enter address"; setPadding(14,8,14,8); setBackgroundColor(panel); imeOptions=EditorInfo.IME_ACTION_GO; inputType=InputType.TYPE_TEXT_VARIATION_URI; setOnEditorActionListener { _,a,_ -> if(a==EditorInfo.IME_ACTION_GO){navigate(text.toString());true}else false } }
+  address=EditText(this).apply { setSingleLine(true); textSize=14f; setTextColor(Color.WHITE); setHintTextColor(0xff9ba3b4.toInt()); hint="Search or enter address"; setPadding(14,8,14,8); setBackgroundColor(panel); imeOptions=EditorInfo.IME_ACTION_GO; inputType=InputType.TYPE_TEXT_VARIATION_URI; setOnEditorActionListener { _,a,_ -> if(a==EditorInfo.IME_ACTION_GO){navigate(text.toString());true}else false } }
   root.addView(address,LinearLayout.LayoutParams(-1,48).apply { setMargins(10,0,10,8) })
   pages=FrameLayout(this); root.addView(pages,LinearLayout.LayoutParams(-1,0,1f))
   status=TextView(this).apply { text="HOME  •  Open a website above"; setTextColor(0xffaab2c2.toInt()); gravity=Gravity.CENTER; textSize=15f }
